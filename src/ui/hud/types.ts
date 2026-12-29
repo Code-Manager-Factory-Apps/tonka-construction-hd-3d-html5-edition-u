@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import type { SceneId, TargetId, ViewMode } from '../../contracts.ts';
 import type { MoveVector, OrbitEvent, TapEvent, ZoomEvent } from '../../input/types.ts';
 
@@ -42,7 +42,7 @@ export interface HudShellProps {
   signs?: readonly SignItem[];
   trayItems?: readonly TrayItem[];
   meters?: readonly MeterReadout[];
-  worldRef?: React.RefObject<HTMLDivElement | null>;
+  worldRef?: RefObject<HTMLDivElement>;
   children?: ReactNode;
   onSelectTarget: (target: TargetId) => void;
   onReturnHome: () => void;

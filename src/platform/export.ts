@@ -48,7 +48,11 @@ function base64ToUint8Array(base64: string): Uint8Array {
     }
     return bytes;
   }
-  return Uint8Array.from(Buffer.from(base64, 'base64'));
+  const nodeBuffer = (globalThis as { Buffer?: { from(input: string, encoding: string): Uint8Array } }).Buffer;
+  if (nodeBuffer) {
+    return Uint8Array.from(nodeBuffer.from(base64, 'base64'));
+  }
+  throw new Error('Base64 decoding is not supported in this runtime');
 }
 
 /**

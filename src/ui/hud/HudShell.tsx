@@ -44,7 +44,7 @@ export function HudShell({
   onCameraZoom,
   onBack,
 }: HudShellProps) {
-  const internalWorldRef = useRef<HTMLDivElement | null>(null);
+  const internalWorldRef = useRef<HTMLDivElement>(null);
   const worldRef = externalWorldRef ?? internalWorldRef;
   const inputRef = useRef<InputController | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
