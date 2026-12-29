@@ -1,4 +1,5 @@
 const assert=require('assert');
+module.exports=async ({dimensions,press,ready,run,send,sleep,snap})=>{
 await dimensions(1120,700);
 await press('TIME CARD');await press('EDIT NAME');
 await run("document.querySelector('input').value='Joe';document.querySelector('form').requestSubmit()");
@@ -84,4 +85,5 @@ await test('TONKA LAND');await test('Truck book');await test('Front Loader');awa
 await test('‹  BOOK');await test('‹  MAP');await test('DESERT');await test('3.200');await test('Place decoration');
 assert(await run('J.decor.length===1'));await test('UNDO');await test('↻ RESTART');await test('RESTART');assert(await run('!J.stage&&total()===7'));console.log('42 book pages, decorations, undo, restart and retained certificates passed');
 await run('window.requestAnimationFrame=realRAF;requestAnimationFrame(tick)');
+};
 
