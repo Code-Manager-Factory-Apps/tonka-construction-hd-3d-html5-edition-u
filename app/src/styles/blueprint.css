@@ -1,0 +1,834 @@
+/* Riveted Tonka Blueprint Chrome & Responsive HUD Styles (1280x800 Desktop & 390x844 Mobile) */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #132229;
+  color: #f7f5e8;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.blueprint-shell {
+  position: relative;
+  min-height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(rgba(116, 174, 201, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 174, 201, 0.06) 1px, transparent 1px),
+    #14232a;
+  background-size: 24px 24px, 24px 24px, auto;
+  overflow: hidden;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Riveted corner bolts on the blueprint frame */
+.blueprint-rivet {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d6e2e5, #61747b 68%, #28363c 100%);
+  border: 1px solid #101b20;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.blueprint-rivet--tl { top: 6px; left: 6px; }
+.blueprint-rivet--tr { top: 6px; right: 6px; }
+.blueprint-rivet--bl { bottom: 6px; left: 6px; }
+.blueprint-rivet--br { bottom: 6px; right: 6px; }
+
+/* Topbar */
+.blueprint-topbar {
+  position: relative;
+  height: 68px;
+  min-height: 60px;
+  padding: env(safe-area-inset-top, 0px) clamp(14px, 2.5vw, 32px) 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(180deg, #1b2f37 0%, #15252b 100%);
+  border-bottom: 2px solid #4d626a;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  z-index: 4;
+}
+
+.blueprint-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.tonka-badge {
+  width: 40px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ffd338, #da8f08);
+  color: #18262b;
+  border: 2.5px solid #ffe891;
+  border-radius: 7px;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 24px;
+  box-shadow: 0 2px 0 #80560e;
+  flex-shrink: 0;
+}
+
+.blueprint-brand strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  white-space: nowrap;
+}
+
+.blueprint-brand small {
+  display: block;
+  margin-top: 2px;
+  color: #a8b7b6;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  white-space: nowrap;
+}
+
+.top-status {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  color: #e8e1c8;
+  white-space: nowrap;
+}
+
+.top-status .bolt {
+  color: #f5bd28;
+  font-size: 15px;
+}
+
+.top-status .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a4b586;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.hud-icon-btn {
+  height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #53676e;
+  border-radius: 6px;
+  background: #20333a;
+  color: #e7e2cf;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #0d181c;
+}
+
+.hud-icon-btn:hover,
+.hud-icon-btn:focus-visible {
+  filter: brightness(1.14);
+  outline: 2px solid #ffd866;
+  outline-offset: 1px;
+}
+
+.hud-icon-btn.is-muted {
+  background: #3d2828;
+  border-color: #a15e52;
+  color: #ffd3cb;
+}
+
+.view-toggle {
+  display: flex;
+  padding: 3px;
+  background: #0f1b20;
+  border: 1px solid #43545a;
+  border-radius: 7px;
+}
+
+.view-toggle button {
+  border: 0;
+  background: transparent;
+  color: #9eadaa;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.65px;
+  padding: 8px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.view-toggle button.active {
+  background: #e8ad1d;
+  color: #17262c;
+  box-shadow: 0 2px 0 #996c12;
+}
+
+/* Playfield */
+.blueprint-playfield {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #9ec8d4;
+  border-left: 3px solid #2b4149;
+  border-right: 3px solid #2b4149;
+}
+
+.world-host {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.world-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Foreman Joe Card */
+.joe-card {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 9px 9px;
+  width: min(390px, 42vw);
+  border: 1.5px solid #ffefc2;
+  border-radius: 8px;
+  background: rgba(23, 38, 44, 0.92);
+  box-shadow: 0 5px 18px rgba(23, 38, 44, 0.35);
+  z-index: 3;
+}
+
+.joe-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #e8ad1d;
+  border-radius: 50%;
+  font-size: 21px;
+  flex: none;
+}
+
+.joe-card b {
+  display: block;
+  color: #ffca33;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.joe-card span {
+  display: block;
+  margin-top: 2px;
+  color: #f2eee0;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+/* World Hint */
+.world-hint {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  color: #fef9e5;
+  background: rgba(22, 39, 45, 0.86);
+  border: 1px solid #fff4c2;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 9px;
+  letter-spacing: 0.9px;
+  font-weight: 900;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Site Banner */
+.site-banner {
+  position: absolute;
+  right: 16px;
+  top: 52px;
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  z-index: 3;
+}
+
+.site-banner span {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  color: #2c403a;
+  font-weight: 800;
+}
+
+.site-banner strong {
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #17262c;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.site-banner button {
+  justify-self: end;
+  margin-top: 4px;
+  border: 1px solid #ffdfa0;
+  background: #17262c;
+  color: #fff1c1;
+  padding: 8px 13px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* Construction Signs */
+.sign-menu {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sign-button {
+  --sign-color: #be762a;
+  position: absolute;
+  pointer-events: auto;
+  left: var(--left, 50%);
+  top: var(--top, 50%);
+  transform: translate(-50%, -50%);
+  width: clamp(118px, 13.5vw, 172px);
+  min-height: 54px;
+  padding: 8px 10px;
+  border: 2px solid #ffdfa0;
+  border-radius: 6px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--sign-color), white 12%), var(--sign-color));
+  color: #fff8df;
+  text-shadow: 0 1px 3px #302217;
+  box-shadow: 0 5px 0 #54442b, 0 8px 18px rgba(32, 53, 44, 0.4);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.12s, filter 0.12s;
+}
+
+.sign-button:hover,
+.sign-button:focus-visible {
+  transform: translate(-50%, -50%) scale(1.06);
+  filter: brightness(1.12);
+  outline: 2px solid #fff;
+}
+
+.sign-button.is-selected {
+  outline: 2.5px solid #ffd84d;
+  box-shadow: 0 5px 0 #54442b, 0 0 16px rgba(255, 216, 77, 0.55);
+}
+
+.sign-button span {
+  display: block;
+  font-size: clamp(9.5px, 1vw, 12px);
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+
+.sign-button small {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff4d2;
+}
+
+.sign-button:nth-child(1) { --left: 20%; --top: 36%; }
+.sign-button:nth-child(2) { --left: 38%; --top: 24%; }
+.sign-button:nth-child(3) { --left: 60%; --top: 24%; }
+.sign-button:nth-child(4) { --left: 80%; --top: 36%; }
+.sign-button:nth-child(5) { --left: 72%; --top: 63%; }
+.sign-button:nth-child(6) { --left: 28%; --top: 63%; }
+.sign-button:nth-child(7) { --left: 50%; --top: 72%; }
+
+/* Contextual Tray */
+.contextual-tray {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 28px);
+  padding: 6px 10px;
+  background: rgba(19, 34, 41, 0.92);
+  border: 1.5px solid #59727a;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  overflow-x: auto;
+  z-index: 3;
+}
+
+.tray-chip {
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid #5e747c;
+  border-radius: 5px;
+  background: #233840;
+  color: #f3efdc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tray-chip.is-active {
+  background: #e8ad1d;
+  color: #17262c;
+  border-color: #ffe38e;
+}
+
+/* Virtual Thumbstick */
+.virtual-stick {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(18, 33, 39, 0.72);
+  border: 2px solid rgba(255, 223, 160, 0.65);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+  user-select: none;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+
+.virtual-stick__knob {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe07a, #d8960c);
+  border: 2px solid #fff3c4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transition: transform 0.04s linear;
+}
+
+/* Bottom Controlbar */
+.blueprint-controlbar {
+  position: relative;
+  min-height: 88px;
+  padding: 10px clamp(14px, 2.5vw, 32px) calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 30px);
+  background: linear-gradient(180deg, #1b2f37 0%, #142228 100%);
+  border-top: 2px solid #4d626a;
+  z-index: 4;
+}
+
+.truck-readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+}
+
+.mini-truck {
+  font-size: 28px;
+}
+
+.truck-readout b,
+.truck-readout small {
+  display: block;
+}
+
+.truck-readout b {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.truck-readout small {
+  font-size: 9px;
+  letter-spacing: 0.7px;
+  margin-top: 4px;
+  color: #aeb9af;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: auto;
+}
+
+.control-button {
+  height: 48px;
+  min-width: 72px;
+  padding: 0 14px;
+  border: 1px solid #647274;
+  border-radius: 6px;
+  color: #eae7da;
+  background: #26383e;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #0c171b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.control-button span {
+  font-size: 16px;
+}
+
+.control-button:hover,
+.control-button:focus-visible {
+  filter: brightness(1.15);
+  outline: 2px solid #ffd866;
+  outline-offset: 1px;
+}
+
+.control-button.work {
+  min-width: 118px;
+  background: #e7ad1d;
+  color: #19272b;
+  border-color: #ffe07a;
+  box-shadow: 0 3px 0 #91640b;
+  font-size: 12px;
+}
+
+.control-button.work.is-working {
+  background: #c96c36;
+  color: #fff;
+  border-color: #f8bc6e;
+}
+
+.control-button.horn {
+  background: #b54735;
+  border-color: #e69567;
+  color: #fff;
+}
+
+/* Meters */
+.meters-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.job-progress {
+  width: 135px;
+  min-width: 96px;
+}
+
+.job-progress span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #aeb9af;
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  height: 6px;
+  background: #34474c;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progress-track div {
+  height: 100%;
+  background: #e9b625;
+  transition: width 0.2s;
+}
+
+/* Job Guide Modal (?) */
+.guide-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 19, 24, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 20;
+}
+
+.guide-modal {
+  width: min(520px, 100%);
+  max-height: 85dvh;
+  overflow-y: auto;
+  background: #17262c;
+  border: 2px solid #ffd866;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.guide-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #3c5158;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.guide-modal__header h2 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+  color: #ffd338;
+}
+
+.guide-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  background: #1f333b;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.guide-list kbd {
+  background: #0f1b20;
+  border: 1px solid #4e636a;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffe07a;
+}
+
+/* Mobile 390x844 & Narrow Viewports */
+@media (max-width: 760px) {
+  .blueprint-topbar {
+    height: 58px;
+    min-height: 54px;
+    padding: env(safe-area-inset-top, 0px) 10px 0;
+    gap: 6px;
+  }
+
+  .tonka-badge {
+    width: 32px;
+    height: 31px;
+    font-size: 18px;
+    border-width: 2px;
+  }
+
+  .blueprint-brand strong {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+
+  .blueprint-brand small {
+    font-size: 7px;
+    letter-spacing: 0.9px;
+  }
+
+  .top-status {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 4px;
+  }
+
+  .hud-icon-btn {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .view-toggle button {
+    font-size: 8px;
+    padding: 7px 6px;
+  }
+
+  .joe-card {
+    left: 10px;
+    top: 8px;
+    width: calc(100% - 20px);
+    padding: 7px 10px 7px 8px;
+  }
+
+  .joe-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+
+  .joe-card span {
+    font-size: 10px;
+  }
+
+  .world-hint {
+    top: 66px;
+    right: 10px;
+    font-size: 8px;
+    padding: 5px 8px;
+  }
+
+  .site-banner {
+    top: 96px;
+    right: 10px;
+  }
+
+  .site-banner strong {
+    font-size: 14px;
+  }
+
+  .sign-button {
+    width: clamp(96px, 28vw, 134px);
+    min-height: 46px;
+    padding: 6px 5px;
+  }
+
+  .sign-button small {
+    font-size: 8px;
+  }
+
+  .sign-button:nth-child(1) { --left: 20%; --top: 32%; }
+  .sign-button:nth-child(2) { --left: 50%; --top: 25%; }
+  .sign-button:nth-child(3) { --left: 80%; --top: 32%; }
+  .sign-button:nth-child(4) { --left: 22%; --top: 48%; }
+  .sign-button:nth-child(5) { --left: 78%; --top: 48%; }
+  .sign-button:nth-child(6) { --left: 30%; --top: 63%; }
+  .sign-button:nth-child(7) { --left: 70%; --top: 63%; }
+
+  .virtual-stick {
+    left: 10px;
+    bottom: 62px;
+    width: 82px;
+    height: 82px;
+  }
+
+  .virtual-stick__knob {
+    width: 34px;
+    height: 34px;
+  }
+
+  .contextual-tray {
+    bottom: 8px;
+    max-width: calc(100% - 20px);
+    padding: 5px 8px;
+  }
+
+  .blueprint-controlbar {
+    min-height: 106px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 8px;
+  }
+
+  .truck-readout {
+    min-width: 0;
+  }
+
+  .mini-truck {
+    font-size: 22px;
+  }
+
+  .truck-readout b {
+    font-size: 9px;
+  }
+
+  .truck-readout small {
+    font-size: 8px;
+  }
+
+  .controls {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .control-button {
+    height: 44px;
+    min-width: 0;
+    flex: 1;
+    padding: 0 5px;
+    font-size: 8px;
+    gap: 4px;
+  }
+
+  .control-button span {
+    font-size: 14px;
+  }
+
+  .control-button.work {
+    min-width: 78px;
+    font-size: 10px;
+  }
+
+  .job-progress {
+    width: 96px;
+  }
+
+  .job-progress span {
+    font-size: 7px;
+    margin-bottom: 4px;
+  }
+}
