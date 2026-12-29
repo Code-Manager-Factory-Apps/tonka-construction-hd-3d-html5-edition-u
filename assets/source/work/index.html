@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Tonka Construction • Tonka Land</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;margin:0}
+body{background-color:#08182b;background-image:linear-gradient(#529bd10a 1px,transparent 1px),linear-gradient(90deg,#529bd10a 1px,transparent 1px),linear-gradient(#66a4e00c 1px,transparent 1px),linear-gradient(90deg,#66a4e00c 1px,transparent 1px),radial-gradient(ellipse at center,#143e60,#09192c 90%);background-size:20px 20px,20px 20px,100px 100px,100px 100px,100% 100%;display:grid;place-items:center;color:white;font:700 17px Arial,sans-serif;user-select:none}
+#blue{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;box-shadow:0 0 0 2px #05090f,0 0 0 4px #647987,0 0 0 6px #1e3041,0 0 0 8px #06131e,0 16px 55px 5px #000a;background:#101a29;border-radius:6px;overflow:hidden}
+#game{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#122238;color:#ffd533;font:italic 900 1.4em Arial,sans-serif;letter-spacing:1px}
+[hidden]{display:none!important}
+#shade{position:absolute;inset:0;background:#061425b8;display:grid;place-items:center}
+form{width:77%;max-width:425px;border:4px solid #131f2b;background:#ffda42;color:#162133;padding:6% 5% 4%;box-shadow:inset 0 0 0 2px #fff09e,0 8px 2px #0006;border-radius:12px;position:relative;text-align:center}
+form:before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:repeating-linear-gradient(125deg,#101d2a 0 12px,#ffc126 12px 24px)}
+h2{font:normal clamp(20px,4vh,32px) Impact,'Arial Black',sans-serif;margin:2px 0 12px;text-transform:uppercase}
+input{width:100%;font:700 20px Arial;text-align:center;margin:0 0 12px;padding:9px;border:2px solid #1d2936;border-radius:4px;user-select:text}
+button{color:white;background:#24364b;border:2px solid #101a23;border-radius:5px;padding:9px 16px;font:bold 16px Arial;margin:4px;cursor:pointer}button[type=submit]{background:#156638}#print{display:none}
+@media print{html,body{overflow:visible;background:white;display:block}main,#blue{display:none}#print{display:block;max-width:100%;margin:auto}}
+@page{size:landscape;margin:12mm}
+</style></head>
+<body><canvas id="blue"></canvas>
+<main><canvas id="game" width="1280" height="1072" tabindex="0" aria-label="Tonka Construction. Select a job site. Use the mouse, touch or arrow keys to drive. Press Escape to go back."></canvas>
+<div id="loading">LOADING TONKA LAND…</div>
+<div id="shade" hidden><form><h2>Your builder name</h2><input required maxlength="20" aria-label="Builder name" autocomplete="off" spellcheck="false"><br><button type="button">Cancel</button><button type="submit">Clock in</button></form></div>
+</main><img id="print" alt="Construction certificate">
+<script>const media=/*ASSETS*/;</script><script>/*GAME*/</script></body></html>
